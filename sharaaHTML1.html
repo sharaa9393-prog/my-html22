@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Accessible Photo Gallery</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        figure {
+            display: inline-block;
+            margin: 15px;
+            border: 3px solid #ccc;
+            padding: 10px;
+            transition: 0.3s;
+        }
+
+        figure.highlight {
+            border-color: royalblue;
+            background: #eef6ff;
+        }
+
+        img {
+            width: 320px;
+            height: 220px;
+            object-fit: cover;
+        }
+    </style>
+
+    <script>
+        function addTabIndex() {
+            console.log("Page loaded — tabindex applied!");
+
+            let figures = document.querySelectorAll("figure");
+
+            for (let i = 0; i < figures.length; i++) {
+                figures[i].setAttribute("tabindex", "0");
+            }
+        }
+
+        function highlight(event) {
+            event.target.parentElement.classList.add("highlight");
+        }
+
+        function removeHighlight(event) {
+            event.target.parentElement.classList.remove("highlight");
+        }
+    </script>
+</head>
+
+<body onload="addTabIndex()">
+
+    <h1>Interactive Photo Gallery</h1>
+
+    <figure>
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+             alt="Clear blue beach with waves"
+             onmouseover="highlight(event)"
+             onmouseleave="removeHighlight(event)"
+             onfocus="highlight(event)"
+             onblur="removeHighlight(event)">
+        <figcaption>Beach Waves</figcaption>
+    </figure>
+
+    <figure>
+        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6"
+             alt="Pink roses blooming in sunlight"
+             onmouseover="highlight(event)"
+             onmouseleave="removeHighlight(event)"
+             onfocus="highlight(event)"
+             onblur="removeHighlight(event)">
+        <figcaption>Pink Roses</figcaption>
+    </figure>
+
+    <figure>
+        <img src="https://images.unsplash.com/photo-1501973801540-537f08ccae7b"
+             alt="Rocky beach with turquoise water"
+             onmouseover="highlight(event)"
+             onmouseleave="removeHighlight(event)"
+             onfocus="highlight(event)"
+             onblur="removeHighlight(event)">
+        <figcaption>Rocky Blue Beach</figcaption>
+    </figure>
+
+    <figure>
+        <img src="https://images.unsplash.com/photo-1468327768560-75b778cbb551"
+             alt="White flowers with soft background"
+             onmouseover="highlight(event)"
+             onmouseleave="removeHighlight(event)"
+             onfocus="highlight(event)"
+             onblur="removeHighlight(event)">
+        <figcaption>White Flowers</figcaption>
+    </figure>
+
+    <figure>
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+             alt="Sunset at the beach with golden light"
+             onmouseover="highlight(event)"
+             onmouseleave="removeHighlight(event)"
+             onfocus="highlight(event)"
+             onblur="removeHighlight(event)">
+        <figcaption>Beach Sunset</figcaption>
+    </figure>
+
+    <figure>
+        <img src="https://images.unsplash.com/photo-1497032628192-86f99bcd76bc"
+             alt="Garden full of colorful flowers"
+             onmouseover="highlight(event)"
+             onmouseleave="removeHighlight(event)"
+             onfocus="highlight(event)"
+             onblur="removeHighlight(event)">
+        <figcaption>Flower Garden</figcaption>
+    </figure>
+
+</body>
+</html>
